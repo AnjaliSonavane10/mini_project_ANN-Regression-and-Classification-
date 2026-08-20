@@ -1,130 +1,231 @@
-Artificial Neural Network — Regression & Classification
+# Artificial Neural Network: Regression & Classification
 
-This project demonstrates the implementation of Artificial Neural Networks (ANNs) using PyTorch for two different machine learning tasks: regression and multi-class classification.
+This project demonstrates the implementation of Artificial Neural Networks (ANNs) using PyTorch for two different machine learning tasks:
 
-📌 Projects
-1. Power Plant Dataset — Regression
+1. Regression using the Power Plant dataset
+2. Multi-class Classification using the Date Fruit dataset
 
-An ANN regression model is implemented using the Power Plant dataset to predict a continuous target variable from multiple input features.
+The project covers data preprocessing, feature scaling, PyTorch tensors, DataLoaders, ANN architecture, forward propagation, backpropagation, optimization, loss functions, and model evaluation.
 
-Workflow:
+---
 
-Data loading and exploration
-Data preprocessing
-Train-test split
-Feature scaling
-Conversion of data into PyTorch tensors
-PyTorch TensorDataset and DataLoader
-ANN architecture using nn.Linear
-ReLU activation functions
-Forward propagation
-Mean Squared Error (MSE) loss
-Backpropagation
-Adam optimizer
-Model training and evaluation
-MSE and RMSE evaluation
-Comparison of predicted and actual values
-2. Date Fruit Dataset — Classification
+## Project Overview
 
-An ANN classification model is implemented using the Date Fruit dataset to classify different varieties of date fruits based on their features.
+### 1. Power Plant Dataset - Regression
 
-Workflow:
+An Artificial Neural Network is developed to solve a regression problem using the Power Plant dataset.
 
-Data loading and exploration
-Data preprocessing
-Feature scaling
-Encoding class labels
-Train-test split
-PyTorch tensors and DataLoaders
-Multi-layer ANN architecture
-ReLU activation functions
-Cross-Entropy Loss
-Backpropagation
-Adam optimizer
-Multi-class prediction
-Model evaluation
-🧠 ANN Architecture
-Regression Model
+The model learns the relationship between the input features and a continuous target variable.
+
+#### Key Steps
+
+- Load and explore the dataset
+- Perform data preprocessing
+- Split data into training and testing sets
+- Apply feature scaling
+- Convert data into PyTorch tensors
+- Create TensorDataset and DataLoader
+- Build ANN architecture using PyTorch
+- Apply ReLU activation functions
+- Perform forward propagation
+- Calculate Mean Squared Error (MSE)
+- Perform backpropagation
+- Optimize model parameters using Adam optimizer
+- Train the model for multiple epochs
+- Evaluate the model using MSE and RMSE
+- Compare actual and predicted values
+
+---
+
+### 2. Date Fruit Dataset - Classification
+
+An Artificial Neural Network is developed for multi-class classification using the Date Fruit dataset.
+
+The model predicts the variety/class of date fruit based on its input features.
+
+#### Key Steps
+
+- Load and explore the dataset
+- Perform data preprocessing
+- Encode class labels
+- Split data into training and testing sets
+- Apply feature scaling
+- Convert data into PyTorch tensors
+- Create TensorDataset and DataLoader
+- Build a multi-layer ANN
+- Apply ReLU activation functions
+- Use Cross-Entropy Loss
+- Perform forward propagation
+- Perform backpropagation
+- Optimize parameters using Adam optimizer
+- Train the classification model
+- Generate class predictions
+- Evaluate classification performance
+
+---
+
+## ANN Architecture
+
+### Regression Model
+
 Input Features
-      ↓
+        |
+        v
 Linear Layer
-      ↓
-ReLU
-      ↓
+        |
+        v
+ReLU Activation
+        |
+        v
 Hidden Layer
-      ↓
-ReLU
-      ↓
-Output Layer (1 neuron)
-      ↓
+        |
+        v
+ReLU Activation
+        |
+        v
+Output Layer
+        |
+        v
 Continuous Prediction
-Classification Model
-Input Features
-      ↓
-Linear Layer
-      ↓
-ReLU
-      ↓
-Hidden Layer
-      ↓
-ReLU
-      ↓
-Output Layer (Number of Classes)
-      ↓
-Class Prediction
-🔄 Training Process
 
-Both models follow the standard neural-network training workflow:
+
+### Classification Model
+
+Input Features
+        |
+        v
+Linear Layer
+        |
+        v
+ReLU Activation
+        |
+        v
+Hidden Layer
+        |
+        v
+ReLU Activation
+        |
+        v
+Output Layer
+        |
+        v
+Class Prediction
+
+---
+
+## Training Workflow
+
+Both ANN models follow the standard neural network training process:
 
 Dataset
-   ↓
+   |
+   v
 Data Preprocessing
-   ↓
-Feature Scaling
-   ↓
+   |
+   v
 Train/Test Split
-   ↓
+   |
+   v
+Feature Scaling
+   |
+   v
 PyTorch Tensors
-   ↓
+   |
+   v
 DataLoader
-   ↓
-ANN
-   ↓
+   |
+   v
+ANN Model
+   |
+   v
 Forward Propagation
-   ↓
+   |
+   v
 Loss Calculation
-   ↓
+   |
+   v
 Backpropagation
-   ↓
+   |
+   v
 Adam Optimizer
-   ↓
-Updated Weights
-📊 Loss Functions
-Task	Dataset	Loss Function
-Regression	Power Plant	MSELoss
-Classification	Date Fruit	CrossEntropyLoss
-📈 Model Evaluation
-Regression
+   |
+   v
+Updated Model Weights
+   |
+   v
+Model Evaluation
+
+---
+
+## Loss Functions
+
+| Task | Dataset | Loss Function |
+|------|---------|---------------|
+| Regression | Power Plant | Mean Squared Error (MSELoss) |
+| Classification | Date Fruit | Cross Entropy (CrossEntropyLoss) |
+
+---
+
+## Model Evaluation
+
+### Regression
 
 The Power Plant regression model is evaluated using:
 
-Mean Squared Error (MSE)
-Root Mean Squared Error (RMSE)
-Actual vs. predicted values
-Classification
+- Mean Squared Error (MSE)
+- Root Mean Squared Error (RMSE)
+- Actual vs Predicted Values
+
+MSE measures the average squared difference between actual and predicted values.
+
+RMSE is the square root of MSE and provides the prediction error in the same unit as the target variable.
+
+---
+
+### Classification
 
 The Date Fruit classification model can be evaluated using:
 
-Accuracy
-Confusion Matrix
-Precision
-Recall
-F1-Score
-🛠️ Technologies Used
-Python
-PyTorch
-Pandas
-NumPy
-Scikit-learn
-Matplotlib
-Jupyter Notebook
+- Accuracy
+- Precision
+- Recall
+- F1-Score
+- Confusion Matrix
+
+These metrics help measure how effectively the ANN classifies the different date fruit varieties.
+
+---
+
+## Technologies Used
+
+- Python
+- PyTorch
+- Pandas
+- NumPy
+- Scikit-learn
+- Matplotlib
+- Jupyter Notebook
+
+---
+
+## PyTorch Concepts Used
+
+This project provides practical experience with the following PyTorch concepts:
+
+- nn.Module
+- nn.Sequential
+- nn.Linear
+- ReLU
+- Tensor
+- TensorDataset
+- DataLoader
+- MSELoss
+- CrossEntropyLoss
+- Adam Optimizer
+- Forward Propagation
+- Backpropagation
+- Gradient Descent
+- model.train()
+- model.eval()
+- torch.no_grad()
+
